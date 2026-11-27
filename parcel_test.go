@@ -2,10 +2,12 @@ package main
 
 import (
 	"database/sql"
+	"fmt"
 	"math/rand"
 	"testing"
 	"time"
 
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
@@ -33,7 +35,7 @@ func TestAddGetDelete(t *testing.T) {
 	// prepare
 	db, err :=sql.Open("sqlite","tracker.db") 
 	if err !=nil {
-		log.Println(err)
+		f.Fatall(err)
 		return
 	}
 	defer db.Close() 
@@ -44,15 +46,27 @@ func TestAddGetDelete(t *testing.T) {
 	// добавьте новую посылку в БД, убедитесь в отсутствии ошибки и наличии идентификатора
 add,err:=Add(parcel)
 if err !=nil {
-	log.Println(err)
+	f.Fatall(err)
 		return
 }
+defer delete(add)
 assert.NotEmpty(t, add)
 	// get
+	get,err:=Get(add) 
+		if err !=nil {
+			f.Fatal(err)
+		}
+		assert.Equal(t,Parcel,get, "Ожидалось %+v, а получили %+v", Parcel, get)
 	// получите только что добавленную посылку, убедитесь в отсутствии ошибки
 	// проверьте, что значения всех полей в полученном объекте совпадают со значениями полей в переменной parcel
 
 	// delete
+	err:=delete(get)
+	if err !=nil {
+		f.Fatal(err)
+	}
+_,err =Get(add)
+assert.ErrorIs(t, err, sql.ErrNoRows)
 	// удалите добавленную посылку, убедитесь в отсутствии ошибки
 	// проверьте, что посылку больше нельзя получить из БД
 }
