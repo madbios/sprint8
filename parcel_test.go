@@ -31,13 +31,23 @@ func getTestParcel() Parcel {
 // TestAddGetDelete проверяет добавление, получение и удаление посылки
 func TestAddGetDelete(t *testing.T) {
 	// prepare
-	db, err := // настройте подключение к БД
+	db, err :=sql.Open("sqlite","tracker.db") 
+	if err !=nil {
+		log.Println(err)
+		return
+	}
+	defer db.Close() 
 	store := NewParcelStore(db)
 	parcel := getTestParcel()
 
 	// add
 	// добавьте новую посылку в БД, убедитесь в отсутствии ошибки и наличии идентификатора
-
+add,err:=Add(parcel)
+if err !=nil {
+	log.Println(err)
+		return
+}
+assert.NotEmpty(t, add)
 	// get
 	// получите только что добавленную посылку, убедитесь в отсутствии ошибки
 	// проверьте, что значения всех полей в полученном объекте совпадают со значениями полей в переменной parcel
@@ -50,7 +60,14 @@ func TestAddGetDelete(t *testing.T) {
 // TestSetAddress проверяет обновление адреса
 func TestSetAddress(t *testing.T) {
 	// prepare
-	db, err := // настройте подключение к БД
+		db, err :=sql.Open("sqlite","tracker.db") 
+	if err !=nil {
+		log.Println(err)
+		return
+	}
+	defer db.Close() 
+	store := NewParcelStore(db)
+	parcel := getTestParcel() // настройте подключение к БД
 
 	// add
 	// добавьте новую посылку в БД, убедитесь в отсутствии ошибки и наличии идентификатора
@@ -66,7 +83,14 @@ func TestSetAddress(t *testing.T) {
 // TestSetStatus проверяет обновление статуса
 func TestSetStatus(t *testing.T) {
 	// prepare
-	db, err := // настройте подключение к БД
+		db, err :=sql.Open("sqlite","tracker.db") 
+	if err !=nil {
+		log.Println(err)
+		return
+	}
+	defer db.Close() 
+	store := NewParcelStore(db)
+	parcel := getTestParcel() // настройте подключение к БД
 
 	// add
 	// добавьте новую посылку в БД, убедитесь в отсутствии ошибки и наличии идентификатора
@@ -81,7 +105,14 @@ func TestSetStatus(t *testing.T) {
 // TestGetByClient проверяет получение посылок по идентификатору клиента
 func TestGetByClient(t *testing.T) {
 	// prepare
-	db, err := // настройте подключение к БД
+		db, err :=sql.Open("sqlite","tracker.db") 
+	if err !=nil {
+		log.Println(err)
+		return
+	}
+	defer db.Close() 
+	store := NewParcelStore(db)
+	parcel := getTestParcel()// настройте подключение к БД
 
 	parcels := []Parcel{
 		getTestParcel(),
